@@ -125,13 +125,9 @@
   if (soundcloudButton && soundcloudFrame) {
     soundcloudButton.addEventListener("click", function () {
       if (soundcloudFrame.hasAttribute("src")) return;
-      var status = soundcloudButton.querySelector("span:last-child");
-      soundcloudButton.disabled = true;
-      if (status) status.textContent = "Loading player…";
-      soundcloudFrame.addEventListener("load", function () {
-        soundcloudFrame.hidden = false;
-        soundcloudButton.hidden = true;
-      }, { once: true });
+      soundcloudFrame.loading = "eager";
+      soundcloudFrame.hidden = false;
+      soundcloudButton.hidden = true;
       soundcloudFrame.src = soundcloudFrame.dataset.src;
       soundcloudFrame.removeAttribute("data-src");
     });
