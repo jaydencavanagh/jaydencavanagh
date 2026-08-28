@@ -110,9 +110,7 @@ main,
 
 .site-header.is-scrolled {
   border-color: rgba(21, 20, 18, 0.12);
-  background: var(--paper-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(239, 237, 229, 0.96);
 }
 
 .site-header nav {
@@ -224,10 +222,41 @@ figcaption {
 
 .soundcloud-frame,
 .youtube-collection {
+  position: relative;
   height: clamp(23rem, 38vw, 39rem);
   margin-top: 1rem;
   overflow: hidden;
   background: #0b0b0b;
+}
+
+.soundcloud-load {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1.25rem, 2.5vw, 2.5rem);
+  border: 0;
+  color: var(--paper);
+  background: #0b0b0b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 250ms ease;
+}
+
+.soundcloud-load:hover { background: #151412; }
+.soundcloud-load:focus-visible { outline: 1px solid var(--paper); outline-offset: -8px; }
+.soundcloud-load span:first-child {
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.soundcloud-load span:last-child {
+  color: rgba(239, 237, 229, 0.68);
+  font-size: 0.82rem;
+  font-style: italic;
 }
 
 .soundcloud-frame iframe {
@@ -253,6 +282,44 @@ figcaption {
   min-width: 0;
   overflow: hidden;
   background: #0b0b0b;
+}
+
+.video-shell {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+
+.video-shell video { cursor: pointer; }
+
+.video-toggle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  padding: 0.52rem 0.76rem;
+  border: 1px solid rgba(239, 237, 229, 0.62);
+  border-radius: 100vmax;
+  color: var(--paper);
+  background: rgba(11, 11, 11, 0.78);
+  font: inherit;
+  font-size: 0.72rem;
+  font-style: italic;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: opacity 180ms ease, background 180ms ease;
+}
+
+.video-toggle:hover { background: rgba(21, 20, 18, 0.96); }
+.video-toggle:focus-visible { outline: 1px solid var(--paper); outline-offset: 4px; }
+.video-shell.is-playing .video-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+.video-shell.is-playing .video-toggle:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .youtube-previews video {
@@ -497,6 +564,12 @@ figcaption {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #0b0b0b;
+}
+
+.final-studies .video-shell { aspect-ratio: 16 / 9; }
+.final-studies .video-shell video {
+  width: 100%;
+  height: 100%;
 }
 
 .environments-grid img {

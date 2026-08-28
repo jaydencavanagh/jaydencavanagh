@@ -6,8 +6,8 @@
     <meta name="description" content="Art and music by Jayden Cavanagh.">
     <meta name="theme-color" content="#efede5">
     <title>Jayden Cavanagh</title>
-    <link rel="stylesheet" href="style.css?v=20260817d">
-    <script src="script.js?v=20260817c" defer></script>
+    <link rel="stylesheet" href="style.css?v=20260828a">
+    <script src="script.js?v=20260828a" defer></script>
   </head>
   <body class="no-js">
     <a class="skip-link" href="#work">Skip to work</a>
@@ -28,7 +28,7 @@
           <p>music · moving image · installation</p>
         </div>
         <figure class="hero-work">
-          <img src="media/wavesilk-02.webp" alt="Symmetrical black-and-white field of flowing luminous lines" width="1800" height="1125" decoding="async" fetchpriority="high">
+          <img src="media/wavesilk-02.webp" srcset="media/wavesilk-02-960.webp 960w, media/wavesilk-02.webp 1800w" sizes="(max-width: 900px) 92vw, 60vw" alt="Symmetrical black-and-white field of flowing luminous lines" width="1800" height="1125" decoding="async" fetchpriority="high">
           <figcaption>Wavesilk</figcaption>
         </figure>
       </section>
@@ -39,7 +39,11 @@
             <h2>Flux of Ether</h2>
             <a href="https://soundcloud.com/fluxofether" target="_blank" rel="noreferrer">SoundCloud ↗</a>
           </header>
-          <div class="soundcloud-frame">
+          <div class="soundcloud-frame" data-soundcloud>
+            <button class="soundcloud-load" type="button" data-soundcloud-load>
+              <span>Flux of Ether</span>
+              <span>Load SoundCloud player</span>
+            </button>
             <iframe
               title="Flux of Ether on SoundCloud"
               width="100%"
@@ -48,7 +52,8 @@
               frameborder="no"
               loading="lazy"
               allow="autoplay"
-              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fluxofether&amp;color=%23151412&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true">
+              hidden
+              data-src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/fluxofether&amp;color=%23151412&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true">
             </iframe>
           </div>
         </article>
@@ -61,15 +66,21 @@
           <div class="youtube-collection">
             <div class="youtube-previews">
               <figure>
-                <video muted loop playsinline preload="none" poster="media/line-circle.jpg" aria-label="Excerpt from LineCirc">
-                  <source src="media/linecirc-loop.mp4" type="video/mp4">
-                </video>
+                <div class="video-shell">
+                  <video muted loop playsinline preload="none" poster="media/line-circle-960.webp" aria-label="Excerpt from LineCirc" data-manual-video>
+                    <source data-src="media/linecirc-loop.mp4" type="video/mp4">
+                  </video>
+                  <button class="video-toggle" type="button" data-video-toggle aria-label="Play LineCirc preview">Play preview</button>
+                </div>
                 <figcaption>LineCirc</figcaption>
               </figure>
               <figure>
-                <video muted loop playsinline preload="none" poster="media/particle-study.jpg" aria-label="Excerpt from Particle Study">
-                  <source src="media/particle-loop.mp4" type="video/mp4">
-                </video>
+                <div class="video-shell">
+                  <video muted loop playsinline preload="none" poster="media/particle-study-960.webp" aria-label="Excerpt from Particle Study" data-manual-video>
+                    <source data-src="media/particle-loop.mp4" type="video/mp4">
+                  </video>
+                  <button class="video-toggle" type="button" data-video-toggle aria-label="Play Particle Study preview">Play preview</button>
+                </div>
                 <figcaption>Particle Study</figcaption>
               </figure>
             </div>
@@ -97,40 +108,40 @@
         </header>
         <div class="extangled-lead reveal">
           <figure class="extangled-final">
-            <img src="media/extangled-final.webp" alt="Jayden Cavanagh inside the illuminated Extangled installation" width="1350" height="1800" loading="lazy" decoding="async">
+            <img src="media/extangled-final.webp" srcset="media/extangled-final-960.webp 960w, media/extangled-final.webp 1350w" sizes="(max-width: 900px) 92vw, 43vw" alt="Jayden Cavanagh inside the illuminated Extangled installation" width="1350" height="1800" loading="lazy" decoding="async">
           </figure>
           <figure class="extangled-motion">
-            <video autoplay muted loop playsinline preload="metadata" poster="media/extangled-motion-poster.webp" aria-label="Moving view through the branches and hanging forms of Extangled">
-              <source src="media/extangled-motion.mp4" type="video/mp4">
+            <video muted loop playsinline preload="none" poster="media/extangled-motion-poster.webp" aria-label="Moving view through the branches and hanging forms of Extangled" data-auto-video>
+              <source data-src="media/extangled-motion.mp4" type="video/mp4">
             </video>
           </figure>
           <figure class="extangled-build">
-            <img src="media/extangled-build.webp" alt="Extangled branch structure during installation" width="1350" height="1800" loading="lazy" decoding="async">
+            <img src="media/extangled-build.webp" srcset="media/extangled-build-960.webp 960w, media/extangled-build.webp 1350w" sizes="(max-width: 900px) 46vw, 24vw" alt="Extangled branch structure during installation" width="1350" height="1800" loading="lazy" decoding="async">
           </figure>
         </div>
         <div class="extangled-exhibition reveal" aria-label="Extangled in exhibition">
           <figure class="extangled-exhibition-wide">
-            <img src="media/extangled-exhibition-03.webp" alt="Extangled surrounded by projected organic imagery during its exhibition" width="1800" height="1358" loading="lazy" decoding="async">
+            <img src="media/extangled-exhibition-03.webp" srcset="media/extangled-exhibition-03-960.webp 960w, media/extangled-exhibition-03.webp 1800w" sizes="(max-width: 640px) 94vw, 92vw" alt="Extangled surrounded by projected organic imagery during its exhibition" width="1800" height="1358" loading="lazy" decoding="async">
           </figure>
           <figure>
-            <img src="media/extangled-exhibition-02.webp" alt="Visitor standing beside Extangled within the projected environment" width="1754" height="1800" loading="lazy" decoding="async">
+            <img src="media/extangled-exhibition-02.webp" srcset="media/extangled-exhibition-02-960.webp 960w, media/extangled-exhibition-02.webp 1754w" sizes="(max-width: 640px) 94vw, 53vw" alt="Visitor standing beside Extangled within the projected environment" width="1754" height="1800" loading="lazy" decoding="async">
           </figure>
           <figure>
-            <img src="media/extangled-exhibition-04.webp" alt="Artists gathered around Extangled in the completed installation" width="1668" height="1800" loading="lazy" decoding="async">
+            <img src="media/extangled-exhibition-04.webp" srcset="media/extangled-exhibition-04-960.webp 960w, media/extangled-exhibition-04.webp 1668w" sizes="(max-width: 640px) 94vw, 39vw" alt="Artists gathered around Extangled in the completed installation" width="1668" height="1800" loading="lazy" decoding="async">
           </figure>
           <figure class="extangled-exhibition-tall">
-            <img src="media/extangled-exhibition-01.webp" alt="Wide exhibition view of Extangled, projection controls, and visitors" width="1800" height="1779" loading="lazy" decoding="async">
+            <img src="media/extangled-exhibition-01.webp" srcset="media/extangled-exhibition-01-960.webp 960w, media/extangled-exhibition-01.webp 1800w" sizes="(max-width: 640px) 94vw, 92vw" alt="Wide exhibition view of Extangled, projection controls, and visitors" width="1800" height="1779" loading="lazy" decoding="async">
           </figure>
         </div>
         <div class="extangled-development reveal">
-          <img src="media/extangled-sketch-flower.webp" alt="Sketchbook study for an Extangled flower" width="1350" height="1800" loading="lazy" decoding="async">
-          <img src="media/extangled-sketch-vine.webp" alt="Sketchbook study of flowers and vines for Extangled" width="1350" height="1800" loading="lazy" decoding="async">
-          <img src="media/extangled-model-01.webp" alt="Front view of a digital flower model developed for Extangled" width="1350" height="1800" loading="lazy" decoding="async">
-          <img src="media/extangled-model-02.webp" alt="Second view of a digital flower model developed for Extangled" width="1350" height="1800" loading="lazy" decoding="async">
-          <img src="media/extangled-model-03.webp" alt="Third view of a digital flower model developed for Extangled" width="1350" height="1800" loading="lazy" decoding="async">
+          <img src="media/extangled-sketch-flower.webp" srcset="media/extangled-sketch-flower-960.webp 960w, media/extangled-sketch-flower.webp 1350w" sizes="(max-width: 640px) 46vw, (max-width: 900px) 30vw, 18vw" alt="Sketchbook study for an Extangled flower" width="1350" height="1800" loading="lazy" decoding="async">
+          <img src="media/extangled-sketch-vine.webp" srcset="media/extangled-sketch-vine-960.webp 960w, media/extangled-sketch-vine.webp 1350w" sizes="(max-width: 640px) 46vw, (max-width: 900px) 30vw, 18vw" alt="Sketchbook study of flowers and vines for Extangled" width="1350" height="1800" loading="lazy" decoding="async">
+          <img src="media/extangled-model-01.webp" srcset="media/extangled-model-01-960.webp 960w, media/extangled-model-01.webp 1350w" sizes="(max-width: 640px) 46vw, (max-width: 900px) 30vw, 18vw" alt="Front view of a digital flower model developed for Extangled" width="1350" height="1800" loading="lazy" decoding="async">
+          <img src="media/extangled-model-02.webp" srcset="media/extangled-model-02-960.webp 960w, media/extangled-model-02.webp 1350w" sizes="(max-width: 640px) 46vw, (max-width: 900px) 30vw, 18vw" alt="Second view of a digital flower model developed for Extangled" width="1350" height="1800" loading="lazy" decoding="async">
+          <img src="media/extangled-model-03.webp" srcset="media/extangled-model-03-960.webp 960w, media/extangled-model-03.webp 1350w" sizes="(max-width: 640px) 46vw, (max-width: 900px) 30vw, 18vw" alt="Third view of a digital flower model developed for Extangled" width="1350" height="1800" loading="lazy" decoding="async">
         </div>
         <div class="extangled-board reveal">
-          <img src="media/extangled-process.webp" alt="Extangled process board with sketches, fabrication, installation photographs, and system development" width="1800" height="1062" loading="lazy" decoding="async">
+          <img src="media/extangled-process.webp" srcset="media/extangled-process-960.webp 960w, media/extangled-process.webp 1800w" sizes="92vw" alt="Extangled process board with sketches, fabrication, installation photographs, and system development" width="1800" height="1062" loading="lazy" decoding="async">
         </div>
       </section>
 
@@ -141,16 +152,16 @@
           </header>
           <div class="wavesilk-grid">
             <figure class="wavesilk-feature">
-              <img src="media/wavesilk-04.webp" alt="Cyan and green symmetrical filaments forming a luminous organic structure" width="1800" height="1125" loading="lazy" decoding="async">
+              <img src="media/wavesilk-04.webp" srcset="media/wavesilk-04-960.webp 960w, media/wavesilk-04.webp 1800w" sizes="92vw" alt="Cyan and green symmetrical filaments forming a luminous organic structure" width="1800" height="1125" loading="lazy" decoding="async">
             </figure>
             <figure>
-              <img src="media/wavesilk-01.webp" alt="Multicolored symmetrical filaments crossing a black field" width="1800" height="1336" loading="lazy" decoding="async">
+              <img src="media/wavesilk-01.webp" srcset="media/wavesilk-01-960.webp 960w, media/wavesilk-01.webp 1800w" sizes="(max-width: 640px) 94vw, 46vw" alt="Multicolored symmetrical filaments crossing a black field" width="1800" height="1336" loading="lazy" decoding="async">
             </figure>
             <figure>
-              <img src="media/wavesilk-03.webp" alt="Symmetrical field of colored filaments radiating from a bright center" width="1800" height="1125" loading="lazy" decoding="async">
+              <img src="media/wavesilk-03.webp" srcset="media/wavesilk-03-960.webp 960w, media/wavesilk-03.webp 1800w" sizes="(max-width: 640px) 94vw, 46vw" alt="Symmetrical field of colored filaments radiating from a bright center" width="1800" height="1125" loading="lazy" decoding="async">
             </figure>
             <figure class="wavesilk-feature">
-              <img src="media/wavesilk-05.webp" alt="Purple and orange filaments arranged around a small white center" width="1800" height="1125" loading="lazy" decoding="async">
+              <img src="media/wavesilk-05.webp" srcset="media/wavesilk-05-960.webp 960w, media/wavesilk-05.webp 1800w" sizes="92vw" alt="Purple and orange filaments arranged around a small white center" width="1800" height="1125" loading="lazy" decoding="async">
             </figure>
           </div>
         </article>
@@ -160,9 +171,9 @@
             <h2>Environments</h2>
           </header>
           <div class="project-grid project-grid-three environments-grid">
-            <img src="media/environments-01.webp" alt="Red-lit ribbed architectural environment" width="1920" height="1080" loading="lazy" decoding="async">
-            <img src="media/environments-03.webp" alt="Violet-lit variation of the ribbed architectural environment" width="1920" height="1080" loading="lazy" decoding="async">
-            <img src="media/environments-02.webp" alt="Pale high-key variation of the ribbed architectural environment" width="1920" height="1080" loading="lazy" decoding="async">
+            <img src="media/environments-01.webp" srcset="media/environments-01-960.webp 960w, media/environments-01.webp 1920w" sizes="(max-width: 640px) 94vw, 31vw" alt="Red-lit ribbed architectural environment" width="1920" height="1080" loading="lazy" decoding="async">
+            <img src="media/environments-03.webp" srcset="media/environments-03-960.webp 960w, media/environments-03.webp 1920w" sizes="(max-width: 640px) 94vw, 31vw" alt="Violet-lit variation of the ribbed architectural environment" width="1920" height="1080" loading="lazy" decoding="async">
+            <img src="media/environments-02.webp" srcset="media/environments-02-960.webp 960w, media/environments-02.webp 1920w" sizes="(max-width: 640px) 94vw, 31vw" alt="Pale high-key variation of the ribbed architectural environment" width="1920" height="1080" loading="lazy" decoding="async">
           </div>
         </article>
 
@@ -171,23 +182,26 @@
             <h2>Harmonograph Studies</h2>
           </header>
           <div class="project-grid harmonograph-grid">
-            <img src="media/harmonograph-01.webp" alt="Harmonograph drawing surrounded by mathematical notes" width="1350" height="1800" loading="lazy" decoding="async">
-            <img src="media/harmonograph-02.webp" alt="Second harmonograph curve with handwritten calculations" width="1350" height="1800" loading="lazy" decoding="async">
-            <img src="media/harmonograph-03.webp" alt="Layered harmonograph curve on lined paper" width="1350" height="1800" loading="lazy" decoding="async">
-            <img src="media/harmonograph-04.webp" alt="Composite harmonograph drawing surrounded by notes" width="1350" height="1800" loading="lazy" decoding="async">
+            <img src="media/harmonograph-01.webp" srcset="media/harmonograph-01-960.webp 960w, media/harmonograph-01.webp 1350w" sizes="(max-width: 900px) 46vw, 23vw" alt="Harmonograph drawing surrounded by mathematical notes" width="1350" height="1800" loading="lazy" decoding="async">
+            <img src="media/harmonograph-02.webp" srcset="media/harmonograph-02-960.webp 960w, media/harmonograph-02.webp 1350w" sizes="(max-width: 900px) 46vw, 23vw" alt="Second harmonograph curve with handwritten calculations" width="1350" height="1800" loading="lazy" decoding="async">
+            <img src="media/harmonograph-03.webp" srcset="media/harmonograph-03-960.webp 960w, media/harmonograph-03.webp 1350w" sizes="(max-width: 900px) 46vw, 23vw" alt="Layered harmonograph curve on lined paper" width="1350" height="1800" loading="lazy" decoding="async">
+            <img src="media/harmonograph-04.webp" srcset="media/harmonograph-04-960.webp 960w, media/harmonograph-04.webp 1350w" sizes="(max-width: 900px) 46vw, 23vw" alt="Composite harmonograph drawing surrounded by notes" width="1350" height="1800" loading="lazy" decoding="async">
           </div>
         </article>
 
         <article class="work-group final-studies reveal">
           <div class="project-grid project-grid-two">
             <figure>
-              <img src="media/eyes-go-blank.webp" alt="White lattice tunnel converging on a purple geometric center" width="1800" height="1013" loading="lazy" decoding="async">
+              <img src="media/eyes-go-blank.webp" srcset="media/eyes-go-blank-960.webp 960w, media/eyes-go-blank.webp 1800w" sizes="(max-width: 640px) 94vw, 46vw" alt="White lattice tunnel converging on a purple geometric center" width="1800" height="1013" loading="lazy" decoding="async">
               <figcaption>Eyes Go Blank</figcaption>
             </figure>
             <figure>
-              <video muted loop playsinline preload="none" poster="media/abst-ring.jpg" aria-label="Abst Ring animation">
-                <source src="media/abst-ring.mp4" type="video/mp4">
-              </video>
+              <div class="video-shell">
+                <video muted loop playsinline preload="none" poster="media/abst-ring-960.webp" aria-label="Abst Ring animation" data-manual-video>
+                  <source data-src="media/abst-ring.mp4" type="video/mp4">
+                </video>
+                <button class="video-toggle" type="button" data-video-toggle aria-label="Play Abst Ring preview">Play preview</button>
+              </div>
               <figcaption>Abst Ring</figcaption>
             </figure>
           </div>

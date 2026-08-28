@@ -4,7 +4,9 @@
   document.body.classList.remove("no-js");
 
   var header = document.querySelector("[data-header]");
-  var videos = document.querySelectorAll("video");
+  var autoVideos = document.querySelectorAll("[data-auto-video]");
+  var manualVideos = document.querySelectorAll("[data-manual-video]");
+  var videoButtons = document.querySelectorAll("[data-video-toggle]");
   var reveals = document.querySelectorAll(".reveal");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var headerFrame = 0;
@@ -43,17 +45,96 @@
     });
   }
 
+  function hydrateVideo(video) {
+    if (video.dataset.hydrated === "true") return;
+    video.querySelectorAll("source[data-src]").forEach(function (source) {
+      source.src = source.dataset.src;
+      source.removeAttribute("data-src");
+    });
+    video.dataset.hydrated = "true";
+    video.load();
+  }
+
+  manualVideos.forEach(function (video) {
+    var shell = video.closest(".video-shell");
+    var toggle = shell ? shell.querySelector("[data-video-toggle]") : null;
+    video.addEventListener("play", function () {
+      if (shell) shell.classList.add("is-playing");
+      if (toggle) {
+        toggle.textContent = "Pause preview";
+        toggle.setAttribute("aria-label", toggle.getAttribute("aria-label").replace(/^Play/, "Pause"));
+      }
+    });
+    video.addEventListener("pause", function () {
+      if (shell) shell.classList.remove("is-playing");
+      if (toggle) {
+        toggle.textContent = "Play preview";
+        toggle.setAttribute("aria-label", toggle.getAttribute("aria-label").replace(/^Pause/, "Play"));
+      }
+    });
+    video.addEventListener("click", function () {
+      if (video.paused) {
+        hydrateVideo(video);
+        video.play().catch(function () {});
+      }
+      else video.pause();
+    });
+  });
+
+  videoButtons.forEach(function (button) {
+    var shell = button.closest(".video-shell");
+    var video = shell ? shell.querySelector("[data-manual-video]") : null;
+    if (!video) return;
+    button.addEventListener("click", function () {
+      if (!video.paused) {
+        video.pause();
+        return;
+      }
+      hydrateVideo(video);
+      button.disabled = true;
+      button.textContent = "Loading…";
+      video.play().then(function () {
+        button.disabled = false;
+      }).catch(function () {
+        button.disabled = false;
+        button.textContent = "Play preview";
+      });
+    });
+  });
+
   if ("IntersectionObserver" in window) {
     var videoObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting && !reduceMotion) {
-          entry.target.play().catch(function () {});
-        } else {
+        if (!entry.isIntersecting) {
           entry.target.pause();
+          return;
+        }
+        if (entry.target.hasAttribute("data-auto-video") && !reduceMotion) {
+          hydrateVideo(entry.target);
+          entry.target.play().catch(function () {});
         }
       });
-    }, { threshold: 0.1 });
-    videos.forEach(function (video) { videoObserver.observe(video); });
+    }, { rootMargin: "100px 0px", threshold: 0.05 });
+    autoVideos.forEach(function (video) { videoObserver.observe(video); });
+    manualVideos.forEach(function (video) { videoObserver.observe(video); });
+  }
+
+  var soundcloud = document.querySelector("[data-soundcloud]");
+  var soundcloudButton = document.querySelector("[data-soundcloud-load]");
+  var soundcloudFrame = soundcloud ? soundcloud.querySelector("iframe[data-src]") : null;
+  if (soundcloudButton && soundcloudFrame) {
+    soundcloudButton.addEventListener("click", function () {
+      if (soundcloudFrame.hasAttribute("src")) return;
+      var status = soundcloudButton.querySelector("span:last-child");
+      soundcloudButton.disabled = true;
+      if (status) status.textContent = "Loading player…";
+      soundcloudFrame.addEventListener("load", function () {
+        soundcloudFrame.hidden = false;
+        soundcloudButton.hidden = true;
+      }, { once: true });
+      soundcloudFrame.src = soundcloudFrame.dataset.src;
+      soundcloudFrame.removeAttribute("data-src");
+    });
   }
 
   var canvas = document.getElementById("chemistry-field");
@@ -64,11 +145,14 @@
 
   var width = 0;
   var height = 0;
-  var ratio = Math.min(window.devicePixelRatio || 1, 2);
+  var ratio = 1;
   var startTime = performance.now();
   var chains = [];
   var tilings = [];
   var frame = 0;
+  var lastCanvasFrame = 0;
+  var canvasFrameInterval = 1000 / 30;
+  var scrollRange = 1;
   var resizeTimer = 0;
 
   function seeded(seed) {
@@ -79,13 +163,14 @@
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-    ratio = Math.min(window.devicePixelRatio || 1, width < 700 ? 1.5 : 2);
+    ratio = Math.min(window.devicePixelRatio || 1, width < 700 || touchDisplay ? 1.25 : 1.5);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     buildStructures();
+    scrollRange = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
   }
 
   function buildStructures() {
@@ -154,6 +239,12 @@
 
   function draw(time) {
     frame = 0;
+    var shouldAnimate = !reduceMotion && !document.hidden && width >= 700 && !touchDisplay;
+    if (shouldAnimate && time - lastCanvasFrame < canvasFrameInterval) {
+      frame = window.requestAnimationFrame(draw);
+      return;
+    }
+    lastCanvasFrame = time;
     context.clearRect(0, 0, width, height);
     context.strokeStyle = "rgba(21, 20, 18, 0.17)";
     context.fillStyle = "rgba(21, 20, 18, 0.35)";
@@ -163,7 +254,6 @@
     context.textBaseline = "middle";
 
     var seconds = (time - startTime) / 1000;
-    var scrollRange = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
     var scrollDepth = window.scrollY / scrollRange;
     var growthBase = Math.min(1.18, seconds / 48 + scrollDepth * 0.44);
 
@@ -213,7 +303,7 @@
       }
     });
 
-    if (!reduceMotion && !document.hidden && width >= 700 && !touchDisplay) {
+    if (shouldAnimate) {
       frame = window.requestAnimationFrame(draw);
     }
   }
@@ -225,6 +315,7 @@
       return;
     }
     if (!reduceMotion && width >= 700 && !touchDisplay && !frame) {
+      lastCanvasFrame = 0;
       frame = window.requestAnimationFrame(draw);
     }
   });
@@ -237,11 +328,15 @@
         frame = 0;
         draw(startTime + 24000);
       } else if (!frame) {
+        lastCanvasFrame = 0;
         frame = window.requestAnimationFrame(draw);
       }
     }, 140);
   }, { passive: true });
   window.addEventListener("beforeunload", function () { cancelAnimationFrame(frame); });
+  window.addEventListener("load", function () {
+    scrollRange = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  }, { once: true });
   resize();
   draw(width < 700 || touchDisplay || reduceMotion ? startTime + 24000 : startTime);
 })();
