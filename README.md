@@ -66,4 +66,14 @@ Allow GitHub Pages a few minutes to update, then hard-refresh the live site.
 - Corrected deferred SoundCloud activation and refined the Abst Ring preview
 - Added shared project navigation and consistent responsive layouts
 
+### Weavesilk, Extangled, and readability pass
+
+- Corrected Wavesilk as browser-based solo drawings made while listening to music
+- Added six Wavesilk works with responsive image variants
+- Expanded Extangled with five installation, audience, material, and TouchDesigner images
+- Added the four contributors and UCSB MAT advisers to the Extangled project record
+- Replaced the Extangled opening image with a clearer full-installation view
+- Cropped captured interface controls from an exhibition photograph
+- Increased small captions, labels, and project metadata for readability
+
 Development-assistance information is recorded in `cavanagh_ai.txt`.
