@@ -325,6 +325,16 @@ figcaption {
   object-position: center 58%;
 }
 
+.project-index-media-flux {
+  aspect-ratio: 4 / 3;
+}
+
+.project-index-media-flux img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+}
+
 .project-index-link:hover .project-index-media img {
   filter: grayscale(0.04) contrast(1.01);
   transform: scale(1.012);
@@ -451,6 +461,21 @@ figcaption {
   object-position: center 58%;
 }
 
+.project-hero-media-flux img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(74svh, 52rem);
+  margin-left: auto;
+  object-fit: contain;
+}
+
+.project-hero-media-flux {
+  justify-self: end;
+  width: fit-content;
+  max-width: 100%;
+  background: transparent;
+}
+
 .project-hero-media:hover img {
   filter: grayscale(0.04) contrast(1.01);
   transform: scale(1.008);
@@ -483,6 +508,14 @@ figcaption {
   font-size: clamp(1.35rem, 2.25vw, 2.2rem);
   letter-spacing: -0.025em;
   line-height: 1.18;
+}
+
+.project-intro-detail {
+  max-width: 43rem;
+  margin-top: 1.5rem;
+  color: var(--quiet);
+  font-size: 1.06rem;
+  line-height: 1.55;
 }
 
 .project-credits {
@@ -691,6 +724,16 @@ figcaption {
   object-fit: cover;
 }
 
+.flux-video-pair {
+  width: min(100%, 58rem);
+  margin: 0 auto;
+}
+
+.flux-video-pair video {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
 .youtube-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -796,6 +839,10 @@ figcaption {
     padding: 0 0 1rem;
   }
 
+  .project-hero-media-flux {
+    justify-self: center;
+  }
+
   .hero h1,
   .project-title h1 {
     font-size: clamp(4.6rem, 18vw, 8.5rem);
@@ -832,6 +879,141 @@ figcaption {
 
   .gallery-harmonograph {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet and landscape-mobile scale. These rules sit between the existing
+   desktop and portrait-mobile layouts, preserving both arrangements. */
+@media (min-width: 641px) and (max-width: 1180px),
+  (min-width: 641px) and (max-width: 1366px) and (hover: none) {
+  :root {
+    --page: min(90vw, 1000px);
+    --narrow: min(86vw, 900px);
+    --section-space: clamp(5.5rem, 8vw, 7.5rem);
+  }
+
+  .hero,
+  .project-hero {
+    gap: clamp(2rem, 4vw, 3.25rem);
+    padding-top: 8rem;
+    padding-bottom: 3rem;
+  }
+
+  .project-index-link,
+  .project-index-item-sound .project-index-link {
+    gap: clamp(2rem, 4vw, 3.5rem);
+    min-height: 0;
+    padding: clamp(2.75rem, 5vw, 4.25rem) 0;
+  }
+
+  .project-index-copy h2 {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    font-size: clamp(3.5rem, 8vw, 5.9rem);
+  }
+
+  .project-index-media {
+    width: min(100%, 74.67vw, 48rem);
+    aspect-ratio: 4 / 3;
+    max-height: none;
+    justify-self: center;
+  }
+
+  .project-index-media img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-index-media-flux img {
+    object-position: center 63%;
+  }
+
+  .project-hero-media img {
+    width: auto;
+    max-width: 100%;
+    max-height: min(68svh, 44rem);
+    margin-left: auto;
+    object-fit: contain;
+  }
+
+  .project-hero-media-flux img {
+    width: auto;
+    margin-right: auto;
+    object-fit: contain;
+  }
+
+  .media-frame img,
+  .media-frame video {
+    width: auto;
+    max-width: 100%;
+    max-height: min(70svh, 40rem);
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .soundcloud-frame {
+    height: min(48vw, 32rem);
+    min-height: 22rem;
+  }
+
+  .project-navigation a {
+    min-height: 10rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1180px) and (orientation: landscape),
+  (min-width: 641px) and (max-width: 1366px) and (hover: none) and (orientation: landscape) {
+  :root {
+    --section-space: clamp(4.5rem, 7vw, 6rem);
+  }
+
+  .hero,
+  .project-hero {
+    min-height: auto;
+    padding-top: 6.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero h1,
+  .project-title h1 {
+    font-size: clamp(3.8rem, 8.8vw, 6.5rem);
+  }
+
+  .project-index-link,
+  .project-index-item-sound .project-index-link {
+    gap: 2.25rem;
+    padding: 2.5rem 0;
+  }
+
+  .project-index-copy h2 {
+    margin-top: 1.5rem;
+    font-size: clamp(3.3rem, 7.8vw, 5.4rem);
+  }
+
+  .hero-work,
+  .project-index-media {
+    width: min(100%, 121svh);
+    justify-self: center;
+  }
+
+  .hero-work img,
+  .project-index-media {
+    aspect-ratio: 16 / 9;
+    max-height: none;
+    object-fit: cover;
+  }
+
+  .project-hero-media img {
+    max-height: 62svh;
+  }
+
+  .media-frame img,
+  .media-frame video {
+    max-height: 72svh;
+  }
+
+  .soundcloud-frame {
+    height: clamp(16rem, 54svh, 26rem);
+    min-height: 0;
   }
 }
 
@@ -911,6 +1093,10 @@ figcaption {
   .project-index-media img {
     height: auto;
     object-fit: contain;
+  }
+
+  .project-index-media-flux {
+    aspect-ratio: auto;
   }
 
   .soundcloud-frame {
@@ -1027,6 +1213,41 @@ figcaption {
   .project-hero-media:hover img,
   .media-frame:hover img {
     transform: none;
+  }
+}
+
+@media (max-width: 640px) and (orientation: landscape) {
+  .hero-work,
+  .project-index-media {
+    width: min(100%, 121svh);
+    justify-self: center;
+  }
+
+  .hero-work img,
+  .project-index-media,
+  .project-index-media-flux {
+    aspect-ratio: 16 / 9;
+    max-height: none;
+    object-fit: cover;
+  }
+
+  .project-index-media img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-hero-media img,
+  .media-frame img,
+  .media-frame video {
+    width: auto;
+    max-width: 100%;
+    max-height: 72svh;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .project-hero-media img {
+    max-height: 62svh;
   }
 }
 
