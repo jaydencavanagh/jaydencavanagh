@@ -1,0 +1,415 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Near a Point · An interactive calculus lesson</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;color:#edf5ff;background:#080e19;font:16px/1.55 'Inter',Arial,sans-serif}header,main{max-width:1100px;margin:auto;padding:0 5%}header{display:flex;align-items:center;justify-content:space-between;min-height:76px;border-bottom:1px solid #263448}header strong{font:24px Georgia,serif}header strong i{color:#84c9ff}button,select{font:inherit;color:inherit;background:#142235;border:1px solid #354d66;border-radius:6px;padding:8px 14px;cursor:pointer}button:hover,select:hover{border-color:#87c6ff}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93cdff;outline-offset:3px}main{padding-bottom:30px}nav{display:flex;gap:8px;margin:28px 0}nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#a2afbe}nav [aria-current=step]{color:#a2d8ff;border-color:#80bcf3}h1{font:clamp(33px,5vw,56px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:20px 0 10px}.intro{color:#b9c7d7;margin:0 0 22px}.stage{position:relative;border:1px solid #2b3d52;border-radius:12px;background:radial-gradient(ellipse at 32% 75%,#152a40aa,transparent 65%),#0b1422;overflow:hidden}.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.plots{position:relative;display:flex;align-items:center;justify-content:center;padding:8px}.panel{width:50%;max-height:330px}.full{width:min(100%,680px);max-height:320px}.label{fill:#e9f2ff;font:16px Georgia,serif}.minor{fill:#a9bed4;font:13px Arial,sans-serif}.grid{stroke:#48617b;stroke-width:.7;opacity:.38}.axis{stroke:#9aafc1;stroke-width:1}.curve{fill:none;stroke:#88ceff;stroke-width:2.8}.controls{position:relative;background:#0d1827;border-top:1px solid #283b50;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.controls label{display:flex;gap:9px;align-items:center}.controls input{width:clamp(90px,16vw,190px);accent-color:#92cfff}output{min-width:3ch;color:#afe0ff;font-variant-numeric:tabular-nums}.controls strong{font:22px Georgia;color:#b2dfff}.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:20px}.primary{background:#b3dcff;color:#0d2137;border-color:transparent;font-weight:bold}.check{border-left:2px solid #5e9fcc;padding-left:14px;margin:18px 0}.check button{margin:0 6px 6px 0}.check button[aria-pressed=true]{border-color:#aad9ff}.check p{margin:6px 0 10px}.note{color:#b9d7ed}dialog{max-width:460px;background:#121f30;color:#eaf6ff;border:1px solid #526981;border-radius:10px;padding:25px}dialog::backdrop{background:#020710b8}.fade{animation:appear .35s ease-out}@keyframes appear{from{opacity:.15;transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){.fade{animation:none}}@media(max-width:600px){header{min-height:60px}nav{gap:0;margin:15px 0}nav button{padding:6px 8px}.plots{flex-wrap:wrap}.panel{width:100%;max-height:200px}.controls{gap:10px;padding:12px}.actions{flex-wrap:wrap}.full{min-height:225px}}
+main{padding-top:18px}.full{max-height:345px}.controls{min-height:64px}.intro{max-width:78ch}.check button{white-space:normal;text-align:left}.check p:empty{display:none}.result{color:#bce2ff}.stage svg{overflow:hidden}.guide{stroke:#667d96;stroke-width:.8;stroke-dasharray:2 6}.hot{stroke:#c7efff;stroke-width:3}.grid{vector-effect:non-scaling-stroke}details,.closing{max-width:75ch;margin:18px 0}summary{cursor:pointer;color:#bde1ff}details p,.closing p{color:#c7d6e5}@media(prefers-reduced-motion:reduce){.trace{display:none}}.gap{stroke:#ffd07e;stroke-width:5}summary{display:list-item;background:#142235;border:1px solid #354d66;border-radius:6px;padding:8px 14px;width:fit-content}button:disabled{opacity:.43;cursor:default}input[type=text],input[type=number],#expr{font:inherit;background:#0a1523;border:1px solid #55718c;color:white;padding:6px;border-radius:4px}#point{width:6em}#formula small{display:block}main p{max-width:76ch}.plots.duo .full{width:50%}#unlock{color:#b6c9d9;font-size:.92rem}#unlock:empty{display:none}@media(max-width:720px){.plots.duo{flex-direction:column}.plots.duo .full{width:100%}}#formula:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;max-width:100%}#formula label{white-space:nowrap}#formula #expr{min-width:0;width:clamp(6em,19vw,15em)}#formula button{padding:3px 10px;line-height:1.4;justify-self:start}#formula small,#formula #issue{grid-column:1/-1}.handle{cursor:ew-resize;touch-action:none}
+::view-transition-group(*){animation-duration:.56s}html.shared .fade{animation:none}
+@media(prefers-reduced-motion:no-preference){.lifting .lift-point{animation:lift .85s ease-in-out both}@keyframes lift{from{transform:translateY(var(--rise))}to{transform:translateY(0)}}}.lesson-links{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(.7rem,2vw,1.5rem);margin:.5rem 0}.lesson-links a{color:#bde1ff;text-underline-offset:3px}.lesson-links a:focus-visible{outline:2px solid #93cdff;outline-offset:3px}@media(max-width:560px){header{flex-wrap:wrap;padding-block:.6rem;gap:.25rem 1rem}.lesson-links{margin:0}.lesson-links button{margin:0}}</style>
+<header><strong><i>∿</i> Near a Point</strong><nav class="lesson-links" aria-label="Lesson navigation"><a href="../">Math lessons</a><a href="../../">Portfolio</a><button id="defs">Definitions</button></nav></header>
+<main><section id="scene"><h1 tabindex="-1"></h1><p class="intro"></p><div class="stage"><svg class="sky" aria-hidden="true" viewBox="0 0 1000 320" preserveAspectRatio="none"></svg><div class="plots"></div><div class="controls"></div></div><div id="question"></div><div class="actions"></div></section></main>
+<dialog><h2>Definitions</h2><p><b>Limit.</b> The height approached by the outputs as the input approaches a given point from nearby values.</p><p><b>Continuity at a.</b> The value f(a) exists and equals the limit there.</p><p><b>Epsilon (ε)</b> is the allowed vertical error. <b>Delta (δ)</b> is the horizontal distance chosen to meet that tolerance.</p><p>For continuity at a, for every ε &gt; 0 there must be a δ &gt; 0 such that every input in the domain with |x − a| &lt; δ satisfies |f(x) − f(a)| &lt; ε.</p><p><b>Secant.</b> A line through two distinct points on the graph.</p><p><b>Difference quotient.</b> The change in output divided by a nonzero input step: [f(a+h) − f(a)]/h.</p><p><b>Derivative.</b> The limit of that quotient as h approaches zero, when a finite limit exists. Differentiation finds this instantaneous rate.</p><form method="dialog"><button>Return to lesson</button></form></dialog>
+<script>
+const el=s=>document.querySelector(s),names=['Area','Change','Continuity','Check-in'];
+let scene=0,h=0,example='Smooth',delta=.65,eps=.4,answer=null;
+const txt=(x,y,t,c='label')=>'<text x="'+x+'" y="'+y+'" class="'+c+'">'+t+'</text>';
+const line=(x,y,X,Y,c='grid')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" class="'+c+'"/>';
+const dot=(x,y,r=4,open=false)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(open?'#0d1928':'#bfe5ff')+'" stroke="#bfe5ff" stroke-width="2"/>';
+const fmt=n=>Number(n.toFixed(4)).toString();
+const frame=(content,label,full=false)=>'<svg role="img" aria-label="'+label+'" class="'+(full?'full':'panel')+'" viewBox="0 0 '+(full?'560 250':'360 250')+'">'+content+'</svg>';
+el('.sky').innerHTML=Array.from({length:100},(_,i)=>'<circle cx="'+((i*7919)%1000)+'" cy="'+((i*i*83+41)%320)+'" r="'+(.45+(i%3)*.17)+'" fill="#9fc5e0" opacity=".42"/>').join('');
+function measure(x0,x1,y){
+ const dir=Math.sign(x1-x0),tip=Math.min(5,Math.abs(x1-x0)/2);
+ return '<g stroke="#bdeaff" fill="none"><path d="M'+x0+' '+(y-5)+'v10 M'+x0+' '+y+'H'+x1+' m'+(-dir*tip)+' -3 L'+x1+' '+y+' l'+(-dir*tip)+' 3"/></g>'+txt((x0+x1)/2-14,y-10,'h = '+fmt(h),'minor')
+}
+const lab={eps:.48,delta:.82,highlight:''};
+function wave(x){return x+.45*Math.sin(2*x)}
+function nonlinear(){
+ const X=x=>270+115*x,Y=y=>124-60*y,D=lab.delta,E=lab.eps;
+ function trace(a,b){let d='';for(let i=0;i<=160;i++){let x=a+(b-a)*i/160;d+=(i?'L':'M')+X(x)+' '+Y(wave(x))}return d}
+ const fits=wave(D)<=E;
+ let s=line(16,Y(0),540,Y(0),'axis')+line(X(0),12,X(0),233,'axis');
+ for(const sign of [-1,1]){
+ s+=line(X(sign*D),14,X(sign*D),225,'guide')+line(20,Y(sign*E),536,Y(sign*E),'guide');
+ }
+ s+='<path class="curve" opacity=".48" d="'+trace(-2,2)+'"/><rect x="'+X(-D)+'" y="'+Y(E)+'" width="'+230*D+'" height="'+120*E+'" fill="'+(fits?'white':'#78bfff')+'" fill-opacity="'+(fits?'.27':'.08')+'" stroke="'+(fits?'white':'#bbdbf5')+'" stroke-dasharray="5 5"/><path class="curve" d="'+trace(-D,D)+'"/>';
+ for(const sign of [-1,1])s+=dot(X(sign*D),Y(wave(sign*D)),4,true);
+ s+=dot(X(0),Y(0),3)+line(X(0),Y(-E),X(D),Y(-E),lab.highlight==='δ'?'hot':'axis')+line(X(D),Y(0),X(D),Y(E),lab.highlight==='ε'?'hot':'axis')+txt(X(D)+5,Y(E/2),'ε')+txt(X(D/2),Y(-E)+18,'δ');
+ return frame(s,'Highlighted segment of a smooth curve inside the selected horizontal interval',true)
+}
+function zoomView(){
+ const z=2**state.zoom;
+ // All geometry is drawn once in the same base coordinate system.
+ // Transform the camera around P; keep point markers and text in screen pixels.
+ const cx=280,cy=152,sx=100,sy=13;
+ const local=(u,v)=>[cx+sx*u,cy-sy*v].join(' ');
+ const curve='M'+local(-3, -9)+' Q'+local(0,-9)+' '+local(3,27);
+ const tangent='M'+local(-3,-18)+' L'+local(3,18);
+ const guide=(v,vertical)=>vertical?line(cx+sx*v,12,cx+sx*v,236):line(18,cy-sy*v,540,cy-sy*v);
+ let grid='';const unit=2**(-Math.floor(state.zoom));
+ for(let i=-10;i<=10;i++)grid+=guide(i*unit,true)+guide(i*unit*4,false);
+ const camera='translate('+cx+' '+cy+') scale('+z+') translate('+(-cx)+' '+(-cy)+')';
+ let s='<defs><clipPath id="lens"><rect x="15" y="10" width="530" height="226"/></clipPath></defs><g clip-path="url(#lens)"><g transform="'+camera+'">'+grid+'<path vector-effect="non-scaling-stroke" class="curve" d="'+curve+'"/><path vector-effect="non-scaling-stroke" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 4" d="'+tangent+'"/></g></g>';
+ const span=1.4,qx=cx+sx*span,ty=cy-6*sy*span,qy=ty-sy*span**2/z;
+ s+=line(qx,ty,qx,qy,'gap')+txt(qx+8,ty+8,'gap h²','minor')+dot(cx,cy)+dot(qx,qy,3)+txt(cx-50,cy+24,'(3, 9)','minor')+txt(23,29,'—  s²','minor')+txt(23,48,'– –  tangent','minor');
+ // Fixed overview: the outlined rectangle shows the exact world extent of the lens.
+ let ox=456,oy=176,k=.27;
+ s+='<rect x="398" y="138" width="147" height="98" rx="4" fill="#101d2d" stroke="#59718a"/><svg x="399" y="139" width="145" height="96" viewBox="399 139 145 96"><g transform="translate('+ox+' '+oy+') scale('+k+') translate(-280 -152)"><path class="curve" vector-effect="non-scaling-stroke" d="'+curve+'"/></g><rect x="'+(ox-265*k/z)+'" y="'+(oy+(10-cy)*k/z)+'" width="'+530*k/z+'" height="'+226*k/z+'" fill="#92cfff" fill-opacity=".09" stroke="#edf6ff"/></svg>'+txt(404,232,'Overview','minor');
+ return frame(s,'Magnified parabola and fixed overview with a shrinking camera rectangle',true)
+}
+
+// A small arithmetic grammar keeps learner input separate from page code.
+function parseFormula(source){
+ const tokens=source.toLowerCase().match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z]+|[^\s]/g)||[];
+ if(tokens.length>120)throw Error('Use a shorter expression.');
+ let i=0;
+ const unary={sin:Math.sin,cos:Math.cos,abs:Math.abs,sqrt:Math.sqrt,exp:Math.exp,log:Math.log};
+ function atom(){
+   const t=tokens[i++];
+   if(t==='('){const f=sum();close();return f}
+   if(t==='x')return x=>x;
+   if(t==='pi')return ()=>Math.PI;
+   if(Object.hasOwn(unary,t)&&tokens[i++]==='('){const f=sum();close();return x=>unary[t](f(x))}
+   if(t&&/^\d|^\./.test(t)&&Number.isFinite(+t))return ()=>+t;
+   throw Error('Use x, numbers, or a supported function such as abs(x).')
+ }
+ function close(){if(tokens[i++]!==')')throw Error('Check the parentheses.')}
+ function power(){let f=atom();if(tokens[i]==='^'){i++;const g=signed();return x=>f(x)**g(x)}return f}
+ function signed(){if(tokens[i]==='-'){i++;const f=signed();return x=>-f(x)}if(tokens[i]==='+'){i++;return signed()}return power()}
+ function product(){let f=signed();while(['*','/'].includes(tokens[i])){const op=tokens[i++],a=f,b=signed();f=x=>op==='*'?a(x)*b(x):a(x)/b(x)}return f}
+ function sum(){let f=product();while(['+','-'].includes(tokens[i])){const op=tokens[i++],a=f,b=product();f=x=>op==='+'?a(x)+b(x):a(x)-b(x)}return f}
+ const f=sum();if(i!==tokens.length)throw Error('Use * for multiplication and check the expression.');return f
+}
+const cases={
+ 'Square':['x^2',x=>x*x],
+ 'Corner':['abs(x)',Math.abs],
+ 'Wave':['sin(x)',Math.sin],
+ 'Reciprocal':['1/x',x=>1/x]
+};
+const probe={mode:'Corner',source:'abs(x)',fn:Math.abs,a:0,delta:1};
+const rectStep={u:.8,v:.6};
+function number(v){if(!Number.isFinite(v))return 'undefined';return Number(v.toPrecision(5)).toString()}
+function probeValues(){
+ const {fn,a}=probe,d=probe.delta,y=fn(a),l=fn(a-d),r=fn(a+d);
+ return {d,y,l,r,ml:(y-l)/d,mr:(r-y)/d}
+}
+const slopeBox={eps:.35,offset:0};
+const surface={radius:1,angle:35};
+function surfaceDiagram(){
+ const r=surface.radius,theta=surface.angle*Math.PI/180;
+ function project(u,v,area){return [275+65*u-44*v,186-5*u+19*v-5*area]}
+ function path(points,stroke,fill='none',width=1,dash=''){
+ return '<path d="'+points.map((p,i)=>(i?'L':'M')+p.join(' ')).join(' ')+'" stroke="'+stroke+'" stroke-width="'+width+'" fill="'+fill+'" stroke-dasharray="'+dash+'"/>'
+ }
+ function ring(height){return Array.from({length:97},(_,i)=>{const t=2*Math.PI*i/96,u=r*Math.cos(t),v=r*Math.sin(t);return project(u,v,height(u,v))})}
+ const z=(u,v)=>(3+u)*(5+v), floor=0;
+ let s=path([project(-1.6,0,0),project(1.65,0,0)],'#586d82')+path([project(0,-1.6,0),project(0,1.65,0)],'#586d82')+txt(...project(1.72,0,0),'x','minor')+txt(...project(0,1.85,0),'y','minor')+path(ring(()=>floor),'#9abbd7','#7da9d922',1.4,'4 3');
+ for(let i=0;i<4;i++){let u=r*Math.cos(i*Math.PI/2),v=r*Math.sin(i*Math.PI/2);s+=path([project(u,v,floor),project(u,v,z(u,v))],'#547388','none',.8,'2 4')}
+ for(let j=-6;j<=6;j++){
+ const k=j*.25,us=[],vs=[];
+ for(let i=-24;i<=24;i++){let t=i/16;us.push(project(k,t,z(k,t)));vs.push(project(t,k,z(t,k)))}
+ s+=path(us,'#40617f')+path(vs,'#40617f')
+ }
+ const u=r*Math.cos(theta),v=r*Math.sin(theta),tip=project(u,v,z(u,v));
+ s+=path(ring(z),'#a9deff','none',2.2)+path([project(0,0,floor),project(u,v,floor)],'#fff')+path([project(u,v,floor),tip],'#ffd07e','none',1.5,'3 3')+path([project(0,0,15),[182,78],[139,78]],'#7892a7','none',.8)+dot(...project(0,0,15),3)+dot(...project(u,v,0),3,true)+'<g class="lift-point" style="--rise:'+ (project(u,v,0)[1]-tip[1]) +'px">'+dot(...tip)+'</g>'+txt(80,75,'(3, 5, 15)','minor')+txt(14,24,'A(x, y) = xy','label')+txt(12,235,'Dashed circle: inputs at distance r   ·   Blue rim: their areas','minor');
+ return frame(s,'Oblique view of the area surface, a cylindrical neighborhood, and the selected direction',true)
+}
+
+function probeDiagramState(){
+ const {a,fn,mode}=probe,{d,y}=probeValues();
+ const m=({Square:2*a,Wave:Math.cos(a),Corner:Math.sign(a),Reciprocal:-1/(a*a)}[mode]??0)+slopeBox.offset;
+ const eps=slopeBox.eps;
+ const error=h=>Math.abs((fn(a+h)-y)/h-m);
+ const passes=h=>error(h)<eps&&error(-h)<eps;
+ let fits=Number.isFinite(y),limit='No finite center';
+ if(fits){
+  for(let i=1;i<256;i++)if(!passes(d*i/256)){fits=false;break}
+  if(mode==='Square'){
+   const radius=eps-Math.abs(slopeBox.offset);
+   fits=radius>0&&d<=radius+1e-12;
+   limit=radius>0?'Largest δ = '+number(radius):'No positive δ works';
+  }else if(mode==='Corner'&&a===0){
+   fits=Math.max(Math.abs(1-m),Math.abs(-1-m))<eps;
+   limit=fits?'Every δ works at this tolerance':'No positive δ works';
+  }else{
+   let first=null;
+   for(let i=0;i<=600;i++){const h=10**(-6+i/100);if(!passes(h)){first=h;break}}
+   limit=first===null?'Samples fit through δ = 1':first===1e-6?'A sample misses at δ = 0.000001':'First sampled miss near δ = '+number(first);
+  }
+ }
+ return {m,eps,fits,limit}
+}
+function probePlot(test){
+ const {a,fn,mode}=probe,{d,y,l,r}=probeValues(),{m,eps,fits}=test;
+ const defined=Number.isFinite(y),origin=defined?y:0,px=153,center=280,base=125;
+ // The camera depends only on the function and center. Moving either slider moves geometry.
+ const refs=[-.95,-.5,.5,.95].map(h=>Math.abs(fn(a+h)-origin)).filter(Number.isFinite);
+ const sy=85/Math.max(1,...refs),X=h=>center+h*px,Y=v=>base-(v-origin)*sy;
+ let path='',pen=false;
+ for(let j=-170;j<=170;j++){
+  const h=j/100,py=Y(fn(a+h));
+  if(mode==='Reciprocal'&&(a+h)*(a+h-.01)<=0)pen=false;
+  if(!Number.isFinite(py)||py < -500||py>750){pen=false;continue}
+  path+=(pen?'L':'M')+X(h)+' '+py;pen=true
+ }
+ let s=line(15,base,545,base,'grid')+line(center,18,center,224,'grid');
+ const color=fits?'#fff':'#ffd07e';
+ if(defined){
+  const height=(Math.abs(m)+eps)*d;
+  s+='<rect x="'+X(-d)+'" y="'+Y(y+height)+'" width="'+2*d*px+'" height="'+2*height*sy+'" fill="none" stroke="'+color+'" stroke-dasharray="5 5"/>';
+  for(const sign of [-1,1]){
+   const h=sign*d,pred=y+m*h;
+   s+='<path d="M'+center+' '+base+'L'+X(h)+' '+Y(pred+eps*d)+'V'+Y(pred-eps*d)+'Z" fill="'+color+'" fill-opacity=".18"/>';
+  }
+  s+='<path d="M'+X(-1.65)+' '+Y(y-m*1.65)+'L'+X(1.65)+' '+Y(y+m*1.65)+'" stroke="#cad7e5" stroke-dasharray="3 4"/>';
+ }
+ s+='<path class="curve" d="'+path+'"/>';if(defined)s+=dot(center,base,3);
+ for(const [sign,v] of [[-1,l],[1,r]])if(Number.isFinite(v))s+=dot(X(sign*d),Y(v),4,true);
+ if(defined)for(const sign of [-1,1]){
+  const cx=X(sign*d),cy=Y(y+sign*(Math.abs(m)+eps)*d);
+  s+='<g class="handle"><circle cx="'+cx+'" cy="'+cy+'" r="12" fill="transparent"/><rect x="'+(cx-2.5)+'" y="'+(cy-2.5)+'" width="5" height="5" fill="'+color+'"/></g>';
+ }
+ s+=txt(18,20,defined?(fits?'Sampled slopes fit':'Slopes escape')+'   ·   m = '+number(m):'f(a) is undefined','minor')+txt(center-3,239,'a','minor');
+ return frame(s,'Fixed function graph with movable radius handles and slope tolerance wedges',true)
+}
+function probeExplanation(){
+ const a=probe.a;
+ if(probe.mode==='Custom')return 'These are finite samples. Compare several distances; a proof must cover every sufficiently small step on both sides.';
+ if(probe.mode==='Corner'&&a===0)return 'The heights approach 0 from both sides. The slopes are exactly −1 and +1 at every distance. No common derivative exists.';
+ if(probe.mode==='Reciprocal'&&a===0)return 'The left and right heights are −1/d and +1/d. They grow without bound in opposite directions. Zero has no assigned value and no finite two-sided limit.';
+ if(probe.mode==='Square')return 'The two slopes are exactly 2a − d and 2a + d. Both approach '+number(2*a)+'. The curve is differentiable and continuous here.';
+ if(probe.mode==='Corner')return 'Once d is smaller than |a|, both probes lie on the same straight branch. Both slopes equal '+Math.sign(a)+'.';
+ if(probe.mode==='Wave')return 'Sine is continuous and differentiable at every real input. Here the secant slopes approach cos(a) = '+number(Math.cos(a))+' (radians).';
+ return 'For a ≠ 0, the difference quotient simplifies to −1/[a(a+h)]. Its limit is −1/a² = '+number(-1/(a*a))+'.'
+}
+function probeControls(){
+ const widgets=el('#widgets');
+ widgets.innerHTML='<label>Curve <select id="case">'+[...Object.keys(cases),'Custom'].map(k=>'<option>'+k+'</option>').join('')+'</select></label><label>Point a <input type="number" step="any" id="point"></label><form id="formula" hidden><label>f(x) = <input id="expr" maxlength="180" placeholder="abs(x)"></label> <button>Plot</button><small>Use x, pi, + − * / ^, parentheses, sin, cos, abs, sqrt, exp or log.</small><span role="status" id="issue"></span></form>';
+ const select=el('#case'),form=el('#formula'),point=el('#point');select.value=probe.mode;point.value=probe.a;el('#expr').value=probe.source;form.hidden=probe.mode!=='Custom';
+ select.onchange=()=>{probe.mode=select.value;form.hidden=probe.mode!=='Custom';if(cases[probe.mode]){[probe.source,probe.fn]=cases[probe.mode];el('#expr').value=probe.source}update()};
+ point.oninput=()=>{if(Number.isFinite(point.valueAsNumber)){probe.a=point.valueAsNumber;update()}};
+ form.onsubmit=e=>{e.preventDefault();try{const expr=el('#expr').value.replaceAll('−','-');probe.fn=parseFormula(expr);probe.source=expr;el('#issue').textContent='';update()}catch(err){el('#issue').textContent=err.message}};
+ slider('approach','Half-width δ',.00001,1,'any',probe.delta,v=>probe.delta=v)
+}
+function transferPlot(){
+ const {u,v}=rectStep,k=32,x=100,y=194,w=3*k,H=5*k;
+ const tile=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="#b3d7ee"/>';
+ const s=tile(x,y-H,w,H,'#263e54')+tile(x+w,y-H,u*k,H,'#4884ae')+tile(x,y-H-v*k,w,v*k,'#649fc3')+tile(x+w,y-H-v*k,u*k,v*k,'#c6ebff');
+ return frame(s+txt(x+17,y-62,'3 × 5')+txt(300,75,'Side strip   5u')+txt(300,113,'Top strip   3v')+txt(300,151,'Corner   uv')+txt(x,221,'Width 3 + u   ·   Height 5 + v'),'Rectangle with two independently adjustable increments',true)
+}
+
+function square(){
+ const side=3+h,b=side*42,left=76,base=208,top=base-b;
+ let s='<rect x="'+left+'" y="'+top+'" width="'+b+'" height="'+b+'" fill="#304f68" stroke="#cae9fc" stroke-width="2"/>';
+ if(h>0){const k=h*42;
+ const piece=(x,y,w,b,color)=>'<rect class="added" x="'+x+'" y="'+y+'" width="'+w+'" height="'+b+'" fill="'+color+'"/>';
+ s+=piece(76,top,126,k,'#548dbc')+piece(202,82,k,126,'#548dbc')+piece(202,top,k,k,'#b8e4ff')
+ }
+ if(h!==0)s+='<rect x="76" y="82" width="126" height="126" fill="none" stroke="#c9def2" stroke-dasharray="4 4"/>';
+ if(scene===1)s+=measure(left+126,left+b,top-11);
+ return frame(s+txt(left+b/2-20,base-b/2+4,fmt(side*side))+txt(left,232,'s = '+fmt(side)),'Square with side '+fmt(side)+' and area '+fmt(side*side))
+}
+function parabola(){const X=v=>40+v*63,Y=v=>213-v*10;let s='';
+ for(let i=0;i<=4;i++)s+=line(X(i),Y(0),X(i),22)+txt(X(i)-4,232,i,'minor');
+ for(let i of [0,4,9,16])s+=line(40,Y(i),324,Y(i))+txt(10,Y(i)+4,i,'minor');
+ s+=line(40,213,325,213,'axis')+line(40,213,40,17,'axis')+txt(325,230,'s')+txt(48,27,'A(s) = s²');
+ let path='';for(let i=0;i<=87;i++){let v=i/20;path+=(i?'L':'M')+X(v)+' '+Y(v*v)}
+ let v=3+h;s+='<path class="curve" d="'+path+'"/>'+dot(X(3),Y(9),4,true)+'<path d="M40 '+Y(v*v)+'H'+X(v)+'V213" fill="none" stroke="#8aaaca" stroke-dasharray="4 5"/>'+dot(X(v),Y(v*v));
+ if(scene===1){s+=measure(X(3),X(v),193);if(h!==0){const y=t=>9+(6+h)*(t-3);s+='<path d="M'+X(2)+' '+Y(y(2))+'L'+X(4.2)+' '+Y(y(4.2))+'" stroke="white" stroke-dasharray="2 4" fill="none"/>'}}
+ return frame(s,'Area function with selected point at '+fmt(v)+', '+fmt(v*v))
+}
+function satisfied(){if(scene===3)return Math.abs(boxAtLimit?0:assigned)+delta<=eps+1e-9;return example==='Smooth'&&delta<=eps+1e-9}
+function continuity(){const X=x=>280+x*100,Y=y=>128-y*65;let s='';
+ for(let i=-2;i<=2;i++)s+=line(X(i),16,X(i),233);
+ for(let i=-1;i<=1;i++)s+=line(35,Y(i),525,Y(i));
+ s+=line(35,Y(0),525,Y(0),'axis')+line(X(0),16,X(0),233,'axis')+txt(528,143,'x');
+ const seg=(a,b,c,d)=>'<path class="curve" d="M'+X(a)+' '+Y(b)+' L'+X(c)+' '+Y(d)+'"/>';
+ let center=scene===3?(boxAtLimit?0:assigned):(example==='Smooth'?0:1);
+ if(example==='Jump')s+=seg(-2.35,-1,0,-1)+seg(0,1,2.35,1)+dot(X(0),Y(-1),5,true);
+ else s+=seg(-1.55,-1.55,1.55,1.55)+(example==='Hole'?dot(X(0),Y(0),6,true):'');
+ const left=X(-delta),top=Y(center+eps);
+ s+='<rect x="'+left+'" y="'+top+'" width="'+delta*200+'" height="'+eps*130+'" fill="'+(satisfied()?'white':'#5eaeff')+'" fill-opacity="'+(satisfied()?'.30':'.11')+'" stroke="'+(satisfied()?'white':'#74b8eb')+'"  stroke-width="1.8" stroke-dasharray="6 5"/>'+dot(X(0),Y(scene===3?assigned:center))+txt(X(delta)+7,Y(center+eps/2),'ε','minor')+txt(X(delta/2),Y(center-eps)+17,'δ','minor');
+ if(scene===3){
+ s+='<path class="curve" stroke-width="4" d="M'+X(-delta)+' '+Y(-delta)+'L'+X(delta)+' '+Y(delta)+'"/>';
+ if(assigned!==0)s+=dot(X(0),Y(0),6,true);
+ for(const sign of [-1,1]){s+='<circle class="trace" r="3" fill="white"><animateTransform attributeName="transform" type="translate" from="'+X(sign*1.25)+' '+Y(sign*1.25)+'" to="'+X(sign*.06)+' '+Y(sign*.06)+'" dur="2.3s" repeatCount="2" fill="freeze"/></circle>'}
+ }
+ return frame(s,'Dashed continuity box around the function value at x equals zero for the '+example.toLowerCase()+' example',true)
+}
+function range(id,label,min,max,step,v){return '<label>'+label+' <input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><output for="'+id+'">'+fmt(v)+'</output></label>'}
+const screens=[
+ ['When can we treat a curve as a line?','Every point on the right half of y = x² describes a square. Read across for its side length, then up for its area: two equal sides of length 3 give the point (3, 9). If we widen that square a little, how much of its new area could a straight line predict?','Change the side length'],
+ ['What changes with h?','Move the slider. The signed step h takes the side from 3 to 3 + h. The dotted line through the original and new points is called a secant. Its tilt records how the area changes over this step.','Look closer at continuity'],
+ ['How close is close enough?','Start with the sloping line. The box is centered on the filled point. Choose its vertical allowance ε, then narrow its horizontal reach δ. Can you keep every nearby height inside?','Investigate a hole'],
+ ['A hole in the curve','Trace the line toward zero from either side. Narrow the box around the filled point and compare the height you approach with the value assigned at zero.','Try an infinite discontinuity'],
+ ['Where would the box go?','For f(x) = 1/x, follow the branches toward x = 0. The shaded interval marks nearby inputs. Shrink it and watch the two marked heights.','Return to the square'],
+ ['What is the added area?','Extend the side by a positive h. The two blue strips and the bright corner make up the entire increase. Predict what happens when h is halved.','Rearrange the pieces'],
+ ['Read the rate from the width','Slide the three added pieces into a single strip. Its area stays the same throughout the move.','Find the same rate on the curve'],
+ ['What does the secant measure?','The two points correspond to the original and changed squares. Move h toward zero from either side. Rise divided by run is the difference quotient: area gained per unit of side length. Its limiting value is the derivative. Finding that rate is called differentiation.','Zoom in on the tangent'],
+ ['When can we trust the line?','The tangent predicts a rise of 6h. Zoom around (3, 9). Each doubling of magnification halves the step being inspected, keeping its horizontal span on screen constant.','Test a different curve'],
+ ['Can the box follow this curve?','Choose an output tolerance ε. Now adjust δ until the entire bright arc between the two endpoint markers fits between the horizontal guides. Tighten ε and try again.','Bring the two limits together'],
+ ['What disappears when we call a curve a line?','Continuity let us keep the change in area small. Differentiation told us how much of that change a line could explain. The little corner gave us a way to measure exactly what was left over.','Compare functions'],
+ ['Does every continuous curve have a derivative?','Choose a curve and a point a. Bring two probes toward a. First compare their heights, then compare the slopes from each probe to the center. Does a single tangent direction emerge?','Change two sides at once'],
+ ['What if the two sides change independently?','A rectangle starts 3 wide and 5 tall. Add u to its width and v to its height. Which parts of the added area could you predict using the original side lengths alone?','See the area surface'],
+ ['What does nearby mean with two dimensions of input?','Start with the rectangle you just made. The hollow point marks its two side lengths. Follow the dotted guide straight up to its area on the blue rim. Turn the direction to try other rectangles at the same distance from (3, 5). Shrink the radius to bring all of them closer.','Revisit the opening']
+];
+let assigned=1,boxAtLimit=false;
+const keys={};
+const opened=new Set(),fitted=new Set();
+function gate(){
+ const goals=[];
+ if(scene in keys && responses[scene]!==keys[scene])goals.push('answer the check correctly');
+ if([2,9].includes(scene)&&!fitted.has(scene))goals.push('adjust the box until it turns white');
+ if([9,10,11,13].includes(scene)&&!opened.has(scene))goals.push(scene===9?'open either explanation':'open the explanation');
+ const next=el('#next');if(next)next.disabled=goals.length>0;
+ const hint=el('#unlock');if(hint)hint.textContent=goals.length?'To continue, '+goals.join(' and ')+'.':'';
+ const panel=el('#holeLab');if(scene===3&&panel){const reveal=responses[3]===1; if(panel.hidden&&reveal)panel.open=true;panel.hidden=!reveal}
+}
+const responses={},state={positive:.8,fold:0,rate:1,zoom:0,near:.8};
+function quiz(prompt, options, explanations, correct){
+ keys[scene]=correct;
+ const q=scene===10?el('#derivativeCheck'):el('#question');
+ q.innerHTML='<section class="check"><p>'+prompt+'</p>'+options.map((t,i)=>'<button data-answer="'+i+'">'+t+'</button>').join('')+'<p class="result" role="status"></p></section>';
+ const buttons=[...q.querySelectorAll('button')];
+ function show(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));q.querySelector('.result').textContent=(i===correct?'Correct. ':'')+explanations[i]}
+ buttons.forEach((b,i)=>b.onclick=()=>{responses[scene]=i;show(i);gate()});if(scene in responses)show(responses[scene])
+}
+function reciprocal(){
+ const X=x=>280+110*x,Y=y=>126-19*y;
+ let svg='<defs><clipPath id="window"><rect x="20" y="7" width="520" height="222"/></clipPath></defs><g clip-path="url(#window)"><rect x="'+X(-state.near)+'" y="7" width="'+220*state.near+'" height="222" fill="#9acdff" opacity=".11"/>'+line(20,126,540,126,'axis')+line(280,8,280,232,'axis');
+ for(const sign of [-1,1]){let d='';for(let i=1;i<=240;i++){const x=sign*i/100;d+=(i===1?'M':'L')+X(x)+' '+Y(1/x)}svg+='<path class="curve" d="'+d+'"/>'+dot(X(sign*state.near),Y(sign/state.near))}
+ return frame(svg+'</g>'+txt(290,23,'x = 0','minor')+txt(365,225,'f(x) = 1/x'),'Reciprocal with vertical asymptote at zero',true)
+}
+function strip(){
+ const h=state.positive,k=36*h,p=state.fold;
+ function piece(x,y,tx,ty,w,height,angle,color){return '<g transform="translate('+(x+(tx-x)*p)+' '+(y+(ty-y)*p)+') rotate('+angle*p+')"><rect width="'+w+'" height="'+height+'" fill="'+color+'" stroke="#d4eeff"/></g>'}
+ let svg='<rect x="110" y="64" width="108" height="108" fill="#304f68" opacity="'+(1-p)+'"/>';
+ svg+=piece(110,64-k,110,122,108,k,0,'#578cb5')+piece(218,64,218,122+k,k,108,-90,'#578cb5')+piece(218,64-k,326,122,k,k,0,'#b8e4ff');
+ if(p===1)svg+=txt(135,114,'3')+txt(245,114,'3')+txt(327,114,'h')+txt(110,200,'Height h   ·   Width 3 + 3 + h');
+ else if(p===0)svg+=txt(146,124,'3 × 3')+txt(110,202,'Added area = 6h + h²');
+ return frame(svg,'The two strips and corner rearrange to height h and width 6 plus h',true)
+}
+function localGraph(zooming){
+ const z=zooming?2**state.zoom:1,h=zooming?1/z:state.rate;
+ const X=u=>260+120*z*u,Y=v=>128-12*z*v;
+ let paths='';
+ function path(fn,stroke,dash=''){let d='';for(let i=-112;i<=112;i++){const u=i/(50*z);d+=(i===-112?'M':'L')+X(u)+' '+Y(fn(u))}return '<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="2.4" stroke-dasharray="'+dash+'"/>'}
+ paths+=line(25,128,535,128)+line(260,12,260,235)+path(u=>6*u+u*u,'#8bceff');
+ if(zooming||h===0)paths+=path(u=>6*u,'#f3f5fa','6 4');
+ else paths+=path(u=>(6+h)*u,'#f3f5fa','6 4');
+ let rise=6*h+h*h;
+ if(zooming)paths+='<path stroke="#b4e4ff" stroke-width="4" d="M'+X(h)+' '+Y(6*h)+'V'+Y(rise)+'"/>';
+ else paths+='<path stroke="#97b5ce" stroke-dasharray="3 4" fill="none" d="M260 128H'+X(h)+'V'+Y(rise)+'"/>';
+ paths+=dot(260,128)+dot(X(h),Y(rise))+txt(170,151,'(3, 9)','minor');
+ if(!zooming&&Math.abs(h)>.3)paths+=txt(X(h/2),120,'h','minor')+txt(X(h)+7,Y(rise/2),'ΔA','minor');
+ const legend=txt(22,22,'A(s) = s²','minor')+txt(22,43,'– –  '+(zooming||h===0?'Tangent':'Secant'),'minor');
+ return frame('<defs><clipPath id="graphArea"><rect x="12" y="6" width="538" height="233"/></clipPath></defs><g clip-path="url(#graphArea)">'+paths+'</g>'+legend,'Parabola with '+(zooming?'tangent at changing magnification':'secant approaching a tangent'),true)
+}
+function update(){
+ let picture,caption='';
+ if(scene<=1){picture=square()+parabola();caption=scene===0?'A(3) = 3² = 9':'ΔA = '+fmt(6*h+h*h)}
+ if(scene===2||scene===3){picture=continuity();caption=(scene===3?Math.abs(boxAtLimit?0:assigned)+delta<=eps+1e-9:satisfied())?'Every height inside this input interval fits the chosen tolerance.':'Some heights inside this input interval miss the chosen tolerance.'}
+ if(scene===4){picture=reciprocal();caption='f(−d) = '+fmt(-1/state.near)+'   ·   f(d) = '+fmt(1/state.near)}
+ if(scene===5){picture=square();caption='Two strips: 2 × '+fmt(3*h)+'   ·   Corner: '+fmt(h*h)}
+ if(scene===6){picture=strip();caption='Strip height '+fmt(state.positive)+' · assembled width 6 + h = '+fmt(6+state.positive)+' · area '+fmt(state.positive*(6+state.positive))}
+ if(scene===7){picture=localGraph(false);caption=state.rate===0?'At h = 0 the quotient is undefined. Its limit is 6.':'Rise / run = '+fmt(6*state.rate+state.rate**2)+' / '+fmt(state.rate)+' = '+fmt(6+state.rate)}
+ if(scene===8){picture=zoomView();let z=2**state.zoom;caption=fmt(z)+'× zoom   ·   h = '+(1.4/z).toPrecision(3)+'   ·   Gap h² = '+(1.96/(z*z)).toPrecision(3)}
+ if(scene===9){picture=nonlinear();caption=wave(lab.delta)<=lab.eps?'This width works for this tolerance.':'The bright arc crosses the box. Narrow δ or increase ε.'}
+ if(scene===10){picture=stripSummary();caption='For the square: ΔA = 6h + h²'}
+ if(scene===11){const test=probeDiagramState();picture=probePlot(test);const {d,l,r,ml,mr}=probeValues();caption=test.limit+' · δ = '+number(d)+' · Heights (left, right): '+number(l)+', '+number(r)+' · Slopes: '+number(ml)+', '+number(mr);el('#caseWhy').textContent=probeExplanation()}
+ if(scene===12){picture=transferPlot();const {u,v}=rectStep;caption='Linear prediction '+fmt(5*u+3*v)+' · corner '+fmt(u*v)+' · actual change '+fmt(5*u+3*v+u*v)}
+ if(scene===13){picture=surfaceDiagram();const r=surface.radius,t=surface.angle*Math.PI/180,u=r*Math.cos(t),v=r*Math.sin(t);caption='Sides ('+fmt(3+u)+', '+fmt(5+v)+') · area '+fmt((3+u)*(5+v))+' · tangent prediction '+fmt(15+5*u+3*v)+' · signed error uv = '+fmt(u*v)}
+ if((scene===2&&satisfied())||(scene===9&&wave(lab.delta)<=lab.eps))fitted.add(scene);
+
+ el('.plots').innerHTML=picture;el('#value').textContent=caption
+}
+function slider(id,title,min,max,step,value,change){
+ el('#widgets').insertAdjacentHTML('beforeend',range(id,title,min,max,step,value));bind(id,n=>change(n))
+}
+function draw(){update()}
+function bind(id,change){const a=el("#"+id);a.oninput=()=>{change(+a.value);a.nextElementSibling.textContent=fmt(+a.value);update();gate()}}
+function stripSummary(){
+ const last=state.fold;state.fold=1;const picture=strip();state.fold=last;return picture
+}
+function navigate(n){
+ const old=scene;
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return go(n);
+ function parts(i){
+  if(i===0||i===1)return [document.querySelector('.panel rect'),document.querySelector('.panel:last-child circle:last-of-type')];
+  if(i===5)return [...document.querySelectorAll('.panel .added')];
+  if(i===6)return [...document.querySelectorAll('.full g rect')];
+  if(i===2||i===3)return [document.querySelector('.full rect')];
+  return [];
+ }
+ const pair=[old,n].sort((a,b)=>a-b).join(',');
+ if(!['0,1','2,3','5,6'].includes(pair))return go(n);
+ function mark(i){parts(i).forEach((node,j)=>{if(node)node.style.viewTransitionName='lesson-part-'+j})}
+ mark(old);document.documentElement.classList.add('shared');
+ const transition=document.startViewTransition(()=>{go(n);mark(n)});
+ transition.finished.finally(()=>{document.documentElement.classList.remove('shared');parts(scene).forEach(node=>node?.style.removeProperty('view-transition-name'))})
+}
+function go(n){
+ el('#unlock')?.remove();const sceneBefore=scene;scene=n;const [title,intro,next]=screens[n];el('h1').textContent=title;el('.intro').textContent=intro;
+ el('.controls').innerHTML='<div id="widgets" style="display:flex;flex-wrap:wrap;gap:1em"></div><span id="value"></span>';el('#question').innerHTML='';
+ if(n===0)h=0;
+ if(n===1 && sceneBefore===0)h=.5;
+ if(n===1)slider('step','Step h',-1,1,.01,h,v=>h=v);
+ if(n===2){
+ el('#question').innerHTML='<p>A white box means this width works for the chosen tolerance. A limit exists at the target height if every positive tolerance admits a width that works for all nearby inputs other than the center. When that height equals the function value, the function is continuous there. Continuity across an interval means this holds at each point, approaching within the interval.</p>';
+ el('#widgets').innerHTML='<label>Curve <select id="type">'+['Smooth','Jump','Hole'].map(x=>'<option '+(x===example?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+ el('#type').onchange=e=>{example=e.target.value;update();gate()};
+ slider('eps','Half-height ε',.1,.8,.05,eps,v=>eps=v);slider('delta','Half-width δ',.05,1,.05,delta,v=>delta=v);
+ }
+ if(n===3){example='Hole';assigned=1;boxAtLimit=false;eps=.35;slider('delta','Box half-width δ',.05,1,.05,delta,v=>delta=v);
+ quiz('What happens at zero?',['Continuous','A limit exists, but the value differs','No two-sided limit'],['Trace the line toward the open circle. Its height differs from the filled point.','Both sides approach 0. The filled point assigns f(0) = 1.','Both sides reach the same limiting height at the hole.'],1)}
+ if(n===3){
+ const q=el('#question'),explore=document.createElement('details');explore.innerHTML='<summary>Explore the hole and the filled point</summary><p>Center the box on the height the curve approaches. Then move the filled point down to the hole and see when the function becomes continuous.</p><label>Box center <select id="center"><option>Assigned value</option><option>Limiting height</option></select></label><p><label>Assigned height <input id="assigned" type="range" min="0" max="1" step=".05" value="1"> <output>1</output></label></p><p id="repair" role="status"></p>';
+ explore.id='holeLab';explore.hidden=responses[3]!==1;explore.open=!explore.hidden;q.append(explore);el('#center').onchange=e=>{boxAtLimit=e.target.selectedIndex===1;update()};
+ bind('assigned',v=>{assigned=v;el('#repair').textContent=v===0?'The point fills the hole. Now the function is continuous.':'The filled point is still above the limit.';q.querySelector('.check').hidden=v!==1});
+ }
+ if(n===4){slider('distance','Distance d from zero',.2,1,.05,state.near,v=>state.near=v);
+ quiz('Can a continuity box be centered at (0, f(0))?',['Yes, center it at height 0','Yes, use a taller box','No, f(0) is undefined'],['Zero is the input here. Dividing 1 by zero assigns no output.','However tall a finite box is, the branches eventually pass its edges. There is also no function value at zero.','There is no center height. As x approaches zero from the left, 1/x tends to −∞; from the right it tends to +∞. This is an infinite discontinuity.'],2)}
+ if(n===5){h=state.positive;slider('extra','Added width h',.1,1,.01,h,v=>{state.positive=h=v});
+ quiz('Halve h. What happens to each added piece?',['All three areas halve','The strips halve; the corner quarters','All three areas quarter'],['Only one dimension of each strip shrinks. Both dimensions of the corner shrink.','Each strip has area 3h. The corner has area h², so (h/2)² = h²/4.','The long side of each strip stays at 3.'],1)}
+ if(n===6)slider('striph','Added width h',.1,1,.01,state.positive,v=>state.positive=v);
+ if(n===6)slider('fold','Rearrange',0,1,.01,state.fold,v=>state.fold=v);
+ if(n===7){if(sceneBefore===6)state.rate=state.positive;slider('rate','Step h',-1,1,.01,state.rate,v=>state.rate=v);
+ quiz('What approaches 6 as the points meet?',['Area gained','Area gained per unit of side length'],['The area gained approaches zero. Divide that change by the horizontal step.','The strip width and the secant slope both equal 6 + h for h ≠ 0. Their limit gives A′(3) = 6.'],1)}
+ if(n===8){slider('zoom','Zoom doublings',0,6,.02,state.zoom,v=>state.zoom=v);
+ quiz('After each doubling of zoom, how does the gap appear?',['The same height','Half as tall','A quarter as tall'],['Halving the step quarters the actual gap. Magnifying twice brings it back to half its previous screen height.','The actual error quarters, while magnification doubles. The error relative to the step tends to zero.','The actual gap quarters. The camera also magnifies it by two.'],1)}
+ if(n===9){
+ slider('wave-eps','Vertical reach ε',.08,1.35,.01,lab.eps,v=>lab.eps=v);
+ slider('wave-delta','Horizontal reach δ',.03,1,.01,lab.delta,v=>lab.delta=v);
+ el('#question').innerHTML='<details><summary>Why does this count as a limit?</summary><p>Here f(x) = x + 0.45 sin(2x), and f(0) = 0. This curve increases throughout the slider interval. Its endpoint heights bound every height between them. The box works if f(δ) ≤ ε, because the test uses the open interval |x| &lt; δ.</p><p>One successful box tests one tolerance. For a guarantee at every tolerance, use |sin(2x)| ≤ 2|x|. Then |f(x)| ≤ 1.9|x|, so δ = ε/1.9 always works.</p><button id="he">Highlight ε</button> <button id="hd">Highlight δ</button></details>';
+ el('#question').insertAdjacentHTML('beforeend','<details><summary>What does the same if–then test tell us elsewhere?</summary><p>First name what should approach a target: a height for a function limit, or a slope for a derivative. Give any positive error allowance. Can you find an input distance so that <b>if</b> the input lies within that distance (excluding the center), <b>then</b> every resulting measurement lies within the allowance?</p><p>A single box settles one challenge. A limit requires a response to every challenge. To rule out a proposed limit, find one allowance for which every width lets some nearby measurement escape. For continuity, the target must also equal the assigned value.</p></details>');
+ el('#he').onclick=()=>{lab.highlight='ε';update()};el('#hd').onclick=()=>{lab.highlight='δ';update()}
+ }
+ if(n===10)el('#question').innerHTML='<div class="closing"><p><b>Continuity asks how close the outputs stay.</b> Choose any small positive number, epsilon, for the area error you will allow. Can you find a positive distance, delta, so that whenever the change in side length |h| is less than delta, the change in area |A(s+h) − A(s)| is less than epsilon? For the square at side 3, try ε = 0.01. A step with |h| &lt; 0.001 changes the area by at most 6|h| + h² &lt; 0.006001, safely inside that allowance.</p><p><b>Differentiation asks how accurately a line predicts the change.</b> Over a step h, divide the area gained by the step taken. For our square this difference quotient is 6 + h. Want its slope within one hundredth of 6? Take any nonzero step smaller than one hundredth in magnitude. Whatever slope tolerance you ask for, that same distance works here.</p><details><summary>For another curve</summary><p>Call the difference quotient Q(h) = [f(a+h) − f(a)]/h. The derivative at a is m if, for every ε &gt; 0, some δ &gt; 0 guarantees: if 0 &lt; |h| &lt; δ, then |Q(h) − m| &lt; ε.</p></details></div>';
+ if(n===10){
+ el('#question').insertAdjacentHTML('beforeend','<div id="derivativeCheck"></div>');
+ quiz('What does the derivative at a point measure?',['The total change over an interval','The instantaneous rate of change','The height reached at the point'],['That is the difference between two outputs. Consider what the secant slopes approach.','As the input step shrinks, the average rates approach the instantaneous rate, when that limit exists.','The function value gives height. The tangent slope describes how that height changes.'],1);
+ }
+ if(n===11){probeControls();slider('slopeTol','Slope tolerance ε',.05,1.5,.05,slopeBox.eps,v=>slopeBox.eps=v);slider('offset','Shift candidate slope',-2,2,.1,slopeBox.offset,v=>slopeBox.offset=v);el('#question').innerHTML='<p>Choose a slope tolerance ε. Drag either square handle inward or use the half-width slider. The hollow dots follow the curve. Can you find the widest interval where the curve stays inside the shaded wedges?</p><p>The wedges allow a vertical miss of ε|h| from the dotted line. White means the tested interior slopes fit this tolerance. A derivative requires a width that works for every positive tolerance.</p><p id="caseWhy"></p><details><summary>Why differentiability guarantees continuity</summary><p>If the secant slopes approach a finite number m, then for all sufficiently small nonzero steps their magnitudes stay below |m| + 1. Multiply by the step size: |f(a+h) − f(a)| ≤ (|m| + 1)|h|. The right side approaches zero, so the heights approach f(a).</p><p>The corner of |x| shows why the converse fails. Its heights approach zero, even though its left and right slopes stay a full two units apart.</p></details>'}
+ if(n===12){slider('widthU','Width increment u',0,1,.01,rectStep.u,v=>rectStep.u=v);slider('heightV','Height increment v',0,.8,.01,rectStep.v,v=>rectStep.v=v);
+ el('#question').innerHTML='<p>Try moving each side alone. A width step contributes 5u; a height step contributes 3v. Moving both adds a corner of area uv. Halve both steps: the strip prediction halves and the corner quarters.</p><p><b>The derivative takes two changes as input.</b> The rule (u, v) ↦ 5u + 3v predicts the area change to first order. This is a linear map: contributions add, and scaling both steps scales the prediction by the same factor.</p><p>Now allow one side to shrink while the other grows. What happens to the corner term? The next view plots the area of all those rectangles together.</p>'}
+ if(n===13){
+ if(sceneBefore===12){surface.radius=Math.hypot(rectStep.u,rectStep.v);surface.angle=Math.atan2(rectStep.v,rectStep.u)*180/Math.PI}
+ slider('radius','Input radius',0,1.4,'any',surface.radius,v=>surface.radius=v);
+ slider('angle','Direction (degrees)',0,360,'any',surface.angle,v=>surface.angle=v);
+ el('#question').innerHTML='<p><b>Why is the blue rim curved?</b> The dashed circle marks rectangles the same input distance from (3, 5). Each point on that circle is lifted to its own area xy. Those areas differ, so the blue rim rises and falls. Turn the direction slider to follow one point around it.</p><p>The surface itself bends because of the corner term uv. The tangent plane predicts a height of 15 + 5u + 3v. Move along one axis and uv vanishes. Move diagonally so u = v and the surface rises above the tangent plane by u². Along u = −v it falls below by the same amount.</p><details><summary>Why does the same prediction work in every direction?</summary><p>Shrink the circle. Its radius r measures the whole step, so r² = u² + v². Since (|u| − |v|)² ≥ 0, we get 2|uv| ≤ r². Even the largest possible corner error on that circle is only r²/2. For r &gt; 0, divide by the step size r: the error per unit step is at most r/2, which tends to zero in every direction.</p></details><p>Where next? How does our number system shape what continuity means? And what can a linear map tell us about a surface near a point?</p>';
+ }
+ if([9,10,11,13].includes(n))for(const disclosure of document.querySelectorAll('#question details'))disclosure.addEventListener('toggle',()=>{if(disclosure.open){opened.add(n);if(scene===n)gate()}});
+ update();if(n===13&&sceneBefore===12)el('.plots svg').classList.add('lifting');el('.actions').innerHTML=(n?'<button id="back">Back</button>':'<span></span>')+'<button id="next" class="primary">'+next+'</button>';if(n)el('#back').onclick=()=>navigate(n-1);el('#next').onclick=()=>navigate((n+1)%screens.length);
+ el('.actions').insertAdjacentHTML('beforebegin','<p id="unlock" role="status"></p>');
+ gate();const box=el('#scene');box.classList.remove('fade');void box.offsetWidth;box.classList.add('fade');el('h1').focus({preventScroll:true});window.scrollTo(0,0)
+}
+const plots=el('.plots');
+function moveHandle(event){
+ const svg=plots.querySelector('svg');
+ const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ const radius=Math.min(1,Math.max(.00001,Math.abs(point.x-280)/153));
+ const slider=el('#approach');slider.value=radius;slider.dispatchEvent(new Event('input'));
+}
+plots.onpointerdown=e=>{if(scene===11&&e.target.closest('.handle')){e.preventDefault();plots.setPointerCapture(e.pointerId);moveHandle(e)}};
+plots.onpointermove=e=>{if(scene===11&&plots.hasPointerCapture(e.pointerId))moveHandle(e)};
+plots.onpointerup=e=>{if(plots.hasPointerCapture(e.pointerId))plots.releasePointerCapture(e.pointerId)};
+el('#defs').onclick=()=>el('dialog').showModal();go(0);
+</script></html>
