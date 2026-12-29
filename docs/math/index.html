@@ -12,10 +12,25 @@ header span{font:1.35rem Georgia,serif}a{color:#b5dfff;text-underline-offset:.25
 article{position:relative;isolation:isolate;overflow:hidden;border:1px solid #354b63;border-radius:.75rem;background:radial-gradient(ellipse at 80% 70%,#18304a,#0c1726 68%);padding:clamp(1.7rem,5vw,4rem)}
 article svg{position:absolute;z-index:-1;right:-3%;top:0;width:46%;height:100%;opacity:.75}
 h2{margin:0;font:normal clamp(2rem,5vw,3.4rem) Georgia,serif}p{margin:1rem 0 1.6rem;color:#c6d6e7;max-width:min(52%,33rem)}article a{display:inline-flex;align-items:center;gap:1em;padding:.65em 1em;background:#b3dcff;color:#0d2137;border-radius:.4rem;text-decoration:none;font-weight:650}article a:hover{background:#d0eaff}a:focus-visible{outline:3px solid white;outline-offset:4px}@media(max-width:650px){article svg{opacity:.18;width:60%}p{max-width:100%}}
-</style>
+article p{margin-bottom:1rem}
+article ul{max-width:54%;margin:0 0 1.8rem;padding-left:1.15rem;color:#c6d6e7}
+article li{padding-left:.25rem;margin:.3rem 0}
+article li::marker{color:#8aceff}
+@media(max-width:650px){article ul{max-width:100%}}
+.subjects{color:#ade0ff;margin:.4rem 0 1rem;letter-spacing:.02em}</style>
 </head>
 <body><header><span>Jayden Cavanagh</span><a href="../">Portfolio</a></header>
 <main><h1>Math lessons</h1>
 <article><svg aria-hidden="true" viewBox="0 0 280 220" fill="none"><g stroke="#526984" stroke-width=".7"><path d="M8 158H273M118 12V210"/><path d="M68 193V120H168V193Z" stroke-dasharray="4 5"/></g><path d="M8 193Q118 203 260 22" stroke="#8aceff" stroke-width="2"/><circle cx="23" cy="47" r="1" fill="#afc9df"/><circle cx="215" cy="181" r="1" fill="#afc9df"/><circle cx="177" cy="58" r="1" fill="#afc9df"/></svg>
-<h2>Near a Point</h2><p>When can we treat a curve as a line? Start with a square of side length 3 and follow its changing area from a pair of thin strips to a tangent plane.</p><a href="near-a-point/">Explore the lesson <span aria-hidden="true">→</span></a></article>
+<h2>Near a Point</h2><p class="subjects">Limits, differentiation, continuity</p><p>When can we treat a curve as a line?</p>
+<ul aria-label="Topics covered">
+  <li>Limits and the ε–δ definition</li>
+  <li>Continuity, holes, jumps, and asymptotes</li>
+  <li>Secant lines and the difference quotient</li>
+  <li>Derivatives and instantaneous rates of change</li>
+  <li>Tangent lines, approximation, and error</li>
+  <li>Differentiability at corners</li>
+  <li>Two-variable functions and tangent planes</li>
+</ul>
+<a href="near-a-point/">Explore the lesson <span aria-hidden="true">→</span></a></article>
 </main></body></html>
